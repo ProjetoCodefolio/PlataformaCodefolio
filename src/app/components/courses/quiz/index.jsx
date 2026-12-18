@@ -18,7 +18,7 @@ import { useQuizNavigation } from "./hooks/useQuizNavigation";
 import { useQuizSubmission } from "./hooks/useQuizSubmission";
 import QuizResultScreen from "./QuizResultScreen";
 
-const Quiz = ({
+const QuizContent = ({
   quizId,
   courseId,
   currentVideoId,
@@ -386,5 +386,13 @@ const Quiz = ({
     </Box>
   );
 };
+
+/**
+ * Cada quiz é uma sessão nova: a `key` descarta o estado do quiz anterior
+ * (resposta, tela de resultado, tentativas da sessão) quando o aluno abre outro
+ * quiz sem fechar o atual, por exemplo pelo "Fazer Quiz" da lista de conteúdos
+ * com a tela de resultado ainda aberta.
+ */
+const Quiz = (props) => <QuizContent key={props.quizId} {...props} />;
 
 export default Quiz;
